@@ -12,6 +12,11 @@ LINE = (
     "where to knock things off the floor on purpose."
 )
 
+# Gate from the bounty: entry.txt must be 1-140 UTF-8 chars, one line.
+# Fail loudly here so a future edit to LINE can never silently break it.
+assert 1 <= len(LINE) <= 140, f"entry line must be 1-140 chars, got {len(LINE)}"
+assert "\n" not in LINE, "entry line must be a single line"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
